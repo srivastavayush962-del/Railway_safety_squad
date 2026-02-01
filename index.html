@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Automatic Railway Gate Control System</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#000;
+  color:#f5deb3;
+}
+
+/* HEADER */
+header{
+  background:#111;
+  padding:28px;
+  text-align:center;
+  border-bottom:4px solid #f4b6c2;
+}
+header h1{
+  margin:0;
+  font-size:36px;
+  color:#d2b48c;
+}
+header p{
+  color:#f4b6c2;
+  margin:8px 0;
+}
+
+/* NAV */
+nav{
+  background:#1a1a1a;
+  padding:12px;
+  text-align:center;
+}
+nav a{
+  color:#f4b6c2;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+nav a:hover{
+  color:#fff;
+}
+
+/* ALERT */
+.alert-box{
+  display:none;
+  margin:20px;
+  padding:18px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  border-radius:12px;
+}
+.alert-closed{
+  background:#8b0000;
+  color:#fff;
+  border:3px solid #ff4d4d;
+  animation:blink 1s infinite;
+}
+.alert-open{
+  background:#0b6623;
+  color:#fff;
+  border:3px solid #32cd32;
+}
+@keyframes blink{
+  0%{opacity:1;}
+  50%{opacity:0.4;}
+  100%{opacity:1;}
+}
+
+/* SECTIONS */
+section{
+  margin:25px;
+  padding:25px;
+  background:#111;
+  border:2px solid #d2b48c;
+  border-radius:14px;
+  box-shadow:0 0 15px rgba(244,182,194,0.25);
+}
+h2{
+  color:#f4b6c2;
+  border-bottom:2px solid #d2b48c;
+  padding-bottom:6px;
+}
+h3{
+  color:#d2b48c;
+}
+p,li{
+  font-size:17px;
+  line-height:1.7;
+}
+
+/* VIDEO */
+.video-box{
+  text-align:center;
+  margin-top:20px;
+}
+video{
+  width:85%;
+  max-width:720px;
+  border:3px solid #f4b6c2;
+  border-radius:12px;
+}
+
+/* IMAGES */
+.img-box{
+  text-align:center;
+  margin-top:20px;
+}
+.img-box img{
+  width:85%;
+  max-width:700px;
+  border:3px solid #d2b48c;
+  border-radius:12px;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  padding:18px;
+  text-align:center;
+  color:#f4b6c2;
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Automatic Railway Gate Control System</h1>
+  <p>With CCTV Surveillance & Smart Alerts</p>
+  <p><b>By:</b> Railway Safety Squad</p>
+</header>
+
+<nav>
+  <a href="#intro">Introduction</a>
+  <a href="#objective">Objective</a>
+  <a href="#working">Working</a>
+  <a href="#videos">Videos</a>
+  <a href="#images">Images</a>
+  <a href="#advantages">Advantages</a>
+  <a href="#applications">Applications</a>
+  <a href="#conclusion">Conclusion</a>
+</nav>
+
+<!-- ALERT -->
+<div id="alertBox" class="alert-box alert-open">
+  ✅ GATE OPEN – SAFE TO CROSS
+</div>
+<audio id="warningSound" src="warning.mp3"></audio>
+
+<!-- INTRODUCTION -->
+<section id="intro">
+  <h2>Introduction</h2>
+  <p>
+    Railways are one of the most important and widely used modes of transportation.
+    However, many accidents occur at unmanned railway crossings due to
+    human error, negligence, or delay in closing gates.
+  </p>
+  <p>
+    To overcome this problem, we designed an <b>Automatic Railway Gate Control System</b>
+    that works without human intervention and improves safety for both
+    road users and trains.
+  </p>
+</section>
+
+<!-- OBJECTIVE -->
+<section id="objective">
+  <h2>Objective of the Project</h2>
+  <ul>
+    <li>To prevent accidents at railway crossings</li>
+    <li>To automatically control the railway gate</li>
+    <li>To provide proper warning signals</li>
+    <li>To reduce human dependency and error</li>
+  </ul>
+</section>
+
+<!-- WORKING -->
+<section id="working">
+  <h2>Working Principle</h2>
+
+  <h3>Normal Condition</h3>
+  <ul>
+    <li>Gate remains open</li>
+    <li>Road signal is green</li>
+    <li>Train signal is red</li>
+  </ul>
+
+  <h3>When IR Sensor 1 Detects Train</h3>
+  <ul>
+    <li>Train approaching is detected</li>
+    <li>Road signal turns red</li>
+    <li>Train red signal blinks</li>
+    <li>Buzzer gives continuous sound</li>
+    <li>Blue warning light turns ON for 1.5 seconds</li>
+  </ul>
+
+  <h3>Gate Closing Phase</h3>
+  <ul>
+    <li>Gate closes slowly using servo motor</li>
+    <li>Buzzer gives beep-beep sound during movement</li>
+  </ul>
+
+  <h3>After Gate is Fully Closed</h3>
+  <ul>
+    <li>Train green signal turns ON</li>
+    <li>Train passes safely</li>
+  </ul>
+
+  <h3>When IR Sensor 2 Detects Train Departure</h3>
+  <ul>
+    <li>Gate opens automatically</li>
+    <li>Road signal turns green</li>
+    <li>Train signal turns red</li>
+  </ul>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <h2>Surveillance Videos</h2>
+
+  <h3>🚆 Train Passing Video</h3>
+  <div class="video-box">
+    <video id="trainVideo" controls>
+      <source src="train_passing.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <h3>📷 Area Surveillance Video</h3>
+  <div class="video-box">
+    <video controls>
+      <source src="area_surveillance.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- IMAGES -->
+<section id="images">
+  <h2>CCTV Images</h2>
+
+  <div class="img-box">
+    <img src="day_front.jpg">
+    <p>Day – Front Road View</p>
+  </div>
+
+  <div class="img-box">
+    <img src="day_back.jpg">
+    <p>Day – Back Side Road View</p>
+  </div>
+
+  <div class="img-box">
+    <img src="night_front.jpg">
+    <p>Night – Front Road (IR Vision)</p>
+  </div>
+
+  <div class="img-box">
+    <img src="night_back.jpg">
+    <p>Night – Back Side Road</p>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <h2>Advantages</h2>
+  <ul>
+    <li>Reduces railway crossing accidents</li>
+    <li>Eliminates human error</li>
+    <li>Automatic and efficient system</li>
+    <li>Low cost and easy maintenance</li>
+    <li>Suitable for rural and unmanned crossings</li>
+  </ul>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications">
+  <h2>Real-Life Applications</h2>
+  <ul>
+    <li>Unmanned railway crossings</li>
+    <li>Rural areas</li>
+    <li>Industrial railway tracks</li>
+    <li>Smart railway systems</li>
+  </ul>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p>
+    The Automatic Railway Gate Control System is a reliable and efficient
+    solution to improve railway safety. Using simple electronics and automation,
+    this project shows how technology can save lives and prevent accidents.
+  </p>
+</section>
+
+<footer>
+  <p>© Railway Safety Squad | Automatic Railway Gate Control System</p>
+</footer>
+
+<script>
+const trainVideo = document.getElementById("trainVideo");
+const alertBox = document.getElementById("alertBox");
+const sound = document.getElementById("warningSound");
+
+trainVideo.onplay = () => {
+  alertBox.style.display = "block";
+  alertBox.className = "alert-box alert-closed";
+  alertBox.innerHTML = "🚨 GATE CLOSED – TRAIN PASSING";
+  sound.loop = true;
+  sound.play();
+};
+
+trainVideo.onpause = trainVideo.onended = () => {
+  alertBox.className = "alert-box alert-open";
+  alertBox.innerHTML = "✅ GATE OPEN – SAFE TO CROSS";
+  sound.pause();
+  sound.currentTime = 0;
+};
+</script>
+
+</body>
+</html>
